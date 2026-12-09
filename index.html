@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Spectral:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/hero.jpg">
 <style>
 :root{
   --bg:#f6f1e4;--paper:#fffcf4;--gold:#e8dbb0;--gold2:#dccb94;--ink:#2a2620;--mute:#776d5c;--line:#dccfae;
@@ -21,54 +22,76 @@
   --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -10px rgba(0,0,0,.6);
 }}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--serif);
-  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
-main{max-width:760px;margin:0 auto;padding:36px 20px 56px}
+  padding:0 env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+main{max-width:800px;margin:0 auto;padding:0 20px 56px}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,.card:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+button:focus-visible,.card:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+img{display:block}
 
-/* Header */
-.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 12px;display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc)}
-h1{font:700 clamp(30px,6vw,44px)/1.08 var(--display);margin:0 0 10px;letter-spacing:-.01em}
-h1 em{font-style:italic;color:var(--acc)}
-.sub{color:var(--mute);margin:0 0 26px;max-width:56ch}
+/* Hero */
+.hero{position:relative;min-height:400px;display:flex;align-items:flex-end;color:#fbf3e2;overflow:hidden;background:#2a1a10;margin-bottom:30px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transform:scale(1.04);animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.15) 0%,rgba(20,12,6,.35) 45%,rgba(20,12,6,.88) 100%)}
+.hero-in{position:relative;z-index:1;width:100%;max-width:800px;margin:0 auto;padding:calc(60px + env(safe-area-inset-top,0)) 20px 30px}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f0c879;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";flex:none;width:28px;height:2px;background:#f0c879}
+h1{font:700 clamp(34px,7vw,56px)/1.04 var(--display);margin:0 0 12px;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+h1 em{font-style:italic;color:#f0c879}
+.sub{margin:0;max-width:54ch;font-size:18px;color:#f1e6cf;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;font:13px var(--mono);color:#e9dcc0}
+.hero-stats b{font:700 22px var(--display);color:#fff;display:block}
+.hero-cap{position:absolute;right:14px;bottom:10px;z-index:1;font:11px var(--mono);color:rgba(255,240,215,.6);margin:0}
 
 /* Mode switch */
 .seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:22px;box-shadow:var(--shadow)}
 .seg button{border:0;background:transparent;padding:8px 18px;border-radius:9px;font:600 15px var(--serif);color:var(--mute)}
 .seg button.on{background:var(--ink);color:var(--bg)}
 
-/* Section chips */
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.chips button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
-.chips button:hover{border-color:var(--acc);color:var(--ink)}
-.chips button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.chips .ct{font:12px var(--mono);opacity:.75;margin-left:6px}
+/* Set chips with cover images */
+.sets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.set{position:relative;border:2px solid transparent;border-radius:12px;overflow:hidden;padding:0;height:86px;background:#333;text-align:left;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.set:hover{transform:translateY(-2px)}
+.set img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.set::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,10,5,.1),rgba(15,10,5,.78))}
+.set span{position:absolute;left:10px;right:8px;bottom:8px;z-index:1;color:#fff;font:600 14px/1.2 var(--serif);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.set span small{display:block;font:11px var(--mono);opacity:.8;margin-top:2px}
+.set.on{border-color:var(--acc)}
+.set.on::before{content:"✓";position:absolute;top:6px;right:8px;z-index:1;width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:700 12px/20px var(--serif);text-align:center}
 
-/* Meta + progress */
 .meta{display:flex;justify-content:space-between;align-items:baseline;font:13px var(--mono);color:var(--mute);margin-bottom:8px}
 .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
 .bar span{display:block;height:100%;width:0;background:var(--acc);border-radius:4px;transition:width .35s ease}
 
 /* Flip card */
-.scene{perspective:1600px}
-.card{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:16px}
-.inner{display:grid;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.scene{perspective:1800px}
+.card{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:18px}
+.inner{display:grid;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .card.flipped .inner{transform:rotateY(180deg)}
 .card.instant .inner{transition:none}
-.face{grid-area:1/1;min-height:340px;border-radius:16px;padding:28px 30px 22px;display:flex;flex-direction:column;
+.face{grid-area:1/1;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;
   backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
 .front{background:var(--paper)}
 .back{background:var(--gold);border-color:var(--gold2);transform:rotateY(180deg)}
-.tag{display:flex;justify-content:space-between;align-items:center;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.photo{position:relative;aspect-ratio:16/9;background:#2b2419;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(15,10,5,.55))}
+.photo .no{position:absolute;left:16px;bottom:12px;z-index:1;font:500 12px var(--mono);letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);padding:4px 10px;border-radius:999px}
+.strip{position:relative;height:190px;overflow:hidden;background:#2b2419}
+.strip img{width:100%;height:100%;object-fit:cover;opacity:.85;filter:sepia(.25)}
+.strip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--gold))}
+.fbody{flex:1;display:flex;flex-direction:column;padding:20px 28px 18px;min-height:170px}
+.tag{display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .num{color:var(--acc)}
 .known-badge{font:500 11px var(--mono);letter-spacing:.06em;color:var(--ok);background:var(--okbg);padding:3px 8px;border-radius:999px;text-transform:uppercase}
-.body{flex:1;display:flex;align-items:center;padding:22px 0}
-.term{font:700 clamp(30px,6vw,42px)/1.12 var(--display);margin:0;letter-spacing:-.005em}
+.mid{flex:1;display:flex;align-items:center;padding:14px 0}
+.term{font:700 clamp(30px,6vw,44px)/1.1 var(--display);margin:0;letter-spacing:-.005em}
 .def{font-size:clamp(17px,2.6vw,20px);line-height:1.6;margin:0}
 .cue{font:12px var(--mono);color:var(--mute);text-align:center;margin:0;letter-spacing:.04em}
+.capline{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--mute);border-top:1px solid var(--gold2);padding-top:12px;margin:4px 0 12px;font-style:italic}
+.capline::before{content:"";flex:none;width:14px;height:14px;margin-top:2px;border-radius:3px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h3l2-2h6l2 2h3a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h3l2-2h6l2 2h3a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z'/%3E%3C/svg%3E") center/contain no-repeat}
 
 /* Controls */
 .row{display:grid;grid-template-columns:1fr 1.3fr 1.3fr 1fr;gap:10px;margin-top:18px}
@@ -84,14 +107,36 @@ h1 em{font-style:italic;color:var(--acc)}
 .keys{text-align:center;font:12px var(--mono);color:var(--mute);margin-top:14px}
 kbd{font:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--paper)}
 
+/* Gallery */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:44px 0 14px;border-top:1px solid var(--line);padding-top:26px}
+.sec-h h2{font:700 26px var(--display);margin:0}
+.sec-h p{margin:0;font:13px var(--mono);color:var(--mute)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.tile{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;background:var(--paper);text-align:left;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--acc)}
+.tile .im{aspect-ratio:4/3;background:#2b2419;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.tile:hover img{transform:scale(1.05)}
+.tile .tt{padding:9px 11px 11px}
+.tile .tn{font:11px var(--mono);color:var(--acc)}
+.tile .tm{font:600 16px/1.25 var(--display);margin-top:2px}
+.tile .ck{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font:700 13px/22px var(--serif);text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.tile.cur{outline:2px solid var(--acc);outline-offset:2px}
+
 /* Test */
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px 30px;box-shadow:var(--shadow)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 30px;box-shadow:var(--shadow)}
+.panel.media{padding:0;overflow:hidden}
+.panel.media .pin{padding:24px 30px 28px}
 .panel h2{font:700 28px/1.2 var(--display);margin:0 0 10px}
 .panel p{color:var(--mute);margin:0 0 20px}
+.intro-img{aspect-ratio:21/9;overflow:hidden;background:#2b2419}
+.intro-img img{width:100%;height:100%;object-fit:cover}
 .facts{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
 .facts span{font:13px var(--mono);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--mute)}
+.qimg{aspect-ratio:21/9;background:#2b2419;overflow:hidden}
+.qimg img{width:100%;height:100%;object-fit:cover}
 .qkicker{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
-.qtext{font:600 clamp(20px,3.4vw,24px)/1.4 var(--display);margin:0 0 22px}
+.qtext{font:600 clamp(20px,3.4vw,24px)/1.4 var(--display);margin:0 0 22px;color:var(--ink)!important}
 .qtext.long{font:400 clamp(17px,2.6vw,19px)/1.6 var(--serif)}
 .opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:13px 16px;margin-bottom:10px;font-size:16px;line-height:1.5;transition:border-color .15s,background .15s}
 .opt:hover:not(:disabled){border-color:var(--acc)}
@@ -109,46 +154,71 @@ kbd{font:inherit;border:1px solid var(--line);border-bottom-width:2px;border-rad
 .ring{--p:0;width:110px;height:110px;border-radius:50%;flex:none;display:grid;place-items:center;
   background:radial-gradient(closest-side,var(--paper) 78%,transparent 79% 100%),conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0)}
 .ring b{font:700 28px var(--display)}
-.miss{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--bg)}
+.miss{display:flex;gap:14px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg)}
+.miss img{flex:none;width:96px;height:96px;object-fit:cover;border-radius:8px}
 .miss .t{font:700 18px var(--display);margin-bottom:4px}
-.miss .d{color:var(--mute);font-size:15px;margin-bottom:8px}
+.miss .d{color:var(--mute);font-size:15px;margin-bottom:6px}
 .miss .y{font-size:14px;color:var(--bad)}
-.rt{color:var(--ok);font-weight:600}
 
-@media (max-width:560px){
-  main{padding:24px 14px 40px}
-  .face{min-height:300px;padding:22px 22px 18px}
+/* Credits */
+.credits{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--mute)}
+.credits summary{cursor:pointer;font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.credits ol{padding-left:20px;margin:14px 0 0}
+.credits li{margin-bottom:8px;line-height:1.45}
+.credits a{color:var(--acc)}
+.credits b{color:var(--ink);font-weight:600}
+
+@media (max-width:640px){
+  .hero{min-height:340px}
+  .sets{grid-template-columns:repeat(2,1fr)}
+  main{padding:0 14px 40px}
+  .fbody{padding:16px 20px 14px}
   .row{grid-template-columns:1fr 1fr}
-  .panel{padding:22px 20px}
+  .panel{padding:22px 20px}.panel.media .pin{padding:20px 20px 22px}
   .keys{display:none}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .hero-cap{display:none}
 }
-@media (prefers-reduced-motion:reduce){.inner,.bar span{transition:none}}
+@media (prefers-reduced-motion:reduce){.inner,.bar span{transition:none}.hero img{animation:none}}
 </style>
 </head>
 <body>
+<header class="hero">
+  <img src="images/hero.jpg" alt="Coalbrookdale by Night, a painting of an ironworks glowing with fire">
+  <div class="hero-in">
+    <p class="eyebrow">World History · The Industrial Revolution</p>
+    <h1>Industrial Revolution <em>Flashcards</em></h1>
+    <p class="sub">Thirty key terms, each paired with a real image from the era. Flip a card to check yourself, then take a 20-question practice test.</p>
+    <div class="hero-stats"><span><b>30</b>terms</span><span><b>3</b>sets</span><span><b>20</b>question test</span></div>
+  </div>
+  <p class="hero-cap">Coalbrookdale by Night · de Loutherbourg, 1801</p>
+</header>
 <main>
-<p class="eyebrow">World History · The Industrial Revolution</p>
-<h1>Industrial Revolution <em>Flashcards</em></h1>
-<p class="sub">All 30 key terms in three sets. Flip a card to check yourself, mark the ones you know, then take a 20-question practice test.</p>
-
 <nav class="seg" id="modes"><button class="on">Flashcards</button><button>Test mode</button></nav>
 
 <section id="study">
-  <div class="chips" id="chips"></div>
+  <div class="sets" id="chips"></div>
   <div class="meta"><span id="pos"></span><span id="known"></span></div>
   <div class="bar"><span id="kbar"></span></div>
-  <div class="scene">
+  <div class="scene" id="scene">
     <div class="card" id="card" tabindex="0" role="button" aria-label="Flip card">
       <div class="inner">
         <div class="face front">
-          <div class="tag"><span><span class="num" id="num"></span> · <span id="sec"></span></span><span id="badge"></span></div>
-          <div class="body"><div id="fmain"></div></div>
-          <p class="cue" id="fcue"></p>
+          <div class="photo" id="fphoto"><img id="fimg" alt=""><span class="no" id="fno"></span></div>
+          <div class="fbody">
+            <div class="tag"><span><span class="num" id="num"></span> · <span id="sec"></span></span><span id="badge"></span></div>
+            <div class="mid"><div id="fmain"></div></div>
+            <p class="cue" id="fcue"></p>
+          </div>
         </div>
         <div class="face back" aria-hidden="true">
-          <div class="tag"><span><span class="num" id="num2"></span> · <span id="blab"></span></span></div>
-          <div class="body"><div id="bmain"></div></div>
-          <p class="cue" id="bcue"></p>
+          <div class="strip"><img id="bimg" alt=""></div>
+          <div class="fbody">
+            <div class="tag"><span><span class="num" id="num2"></span> · <span id="blab"></span></span></div>
+            <div class="mid"><div id="bmain"></div></div>
+            <p class="capline" id="bcap"></p>
+            <p class="cue">Tap to flip back</p>
+          </div>
         </div>
       </div>
     </div>
@@ -165,13 +235,19 @@ kbd{font:inherit;border:1px solid var(--line);border-bottom-width:2px;border-rad
     <button class="link" id="reset">Reset progress</button>
   </div>
   <p class="keys"><kbd>Space</kbd> flip · <kbd>←</kbd><kbd>→</kbd> move · <kbd>K</kbd> got it</p>
+
+  <div class="sec-h"><h2>All terms</h2><p id="gcount"></p></div>
+  <div class="gallery" id="gallery"></div>
 </section>
 
 <section id="test" hidden></section>
+
+<details class="credits"><summary>Image credits</summary><ol id="credits"></ol></details>
 </main>
 
 <script>
-const S=["All","Industry & innovation","Work & city life","Labor & reform"];
+const S=["All terms","Industry & innovation","Work & city life","Labor & reform"];
+const COVER=[14,9,13,21];
 const C=[
 [1,"Productivity","The amount of goods or services produced for each unit of resources used (output per unit of input)."],
 [1,"Interchangeable Parts","Precisely made, identical pieces that can be swapped one for another when assembling a product; developed by Eli Whitney and Simeon North."],
@@ -204,30 +280,35 @@ const C=[
 [3,"Worldwide Industrialization","The spread of industrial production to more countries. Page 260 explains how industrialization and the desire for profit contributed to colonial expansion and the growth of empires."],
 [3,"Environmental Impact","Industrialization increased demand for natural resources and energy. The chapter’s photograph of the 1901 oil gusher in Port Arthur, Texas, illustrates extraction at a time when environmental protections were limited."]
 ];
+const IMG=[{"f": "images/productivity.jpg", "cap": "A spinning jenny let one worker spin many threads at once.", "art": "By Markus Schweiß.", "lic": "CC BY-SA 3.0", "licUrl": "http://creativecommons.org/licenses/by-sa/3.0/", "src": "https://commons.wikimedia.org/wiki/File:Spinning_jenny.jpg", "pos": "center"}, {"f": "images/interchangeable-parts.jpg", "cap": "The Springfield Armory in 1861, where muskets were built from standardized parts.", "art": "By Springfield Armory.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Springfield_Armory_industry_1861.jpg", "pos": "center"}, {"f": "images/bessemer-process.jpg", "cap": "A Bessemer converter at a steel works.", "art": "Artist unknown.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Bessemer_process_DMK.jpg", "pos": "center"}, {"f": "images/domestic-system.jpg", "cap": "A woman at her spinning wheel. Spinning at home was the heart of the domestic system.", "art": "By John Thomas.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Woman_with_spinning_wheel_NLW3364037.jpg", "pos": "center 30%"}, {"f": "images/mass-production.jpg", "cap": "Rows of new cars at a Ford factory.", "art": "Artist unknown.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Ford_factory_LaBoca.jpg", "pos": "center"}, {"f": "images/monopoly.jpg", "cap": "“Next!”, a 1904 Puck cartoon showing Standard Oil as an octopus gripping industry and government.", "art": "By Udo Keppler.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Standard_oil_octopus_loc_color_(cropped).jpg", "pos": "center"}, {"f": "images/assembly-line.jpg", "cap": "Workers on Ford’s moving assembly line, 1913.", "art": "Artist unknown.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Ford_assembly_line_-_1913_(restored).jpg", "pos": "center"}, {"f": "images/corporation.jpg", "cap": "A Standard Oil Trust share certificate, 1897.", "art": "Artist unknown.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Standard_Oil_Trust_1897.jpg", "pos": "center"}, {"f": "images/political-stability.jpg", "cap": "The Houses of Parliament and Westminster Abbey, London.", "art": "By David Roberts.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:The_Houses_of_Parliament_and_Westminster_Abbey,_London).jpg", "pos": "center"}, {"f": "images/workshop-of-the-world.jpg", "cap": "Inside the Crystal Palace at the Great Exhibition of 1851, Britain’s showcase of industry.", "art": "By J. McNeven.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Crystal_Palace_-_interior.jpg", "pos": "center"}, {"f": "images/factory-system.jpg", "cap": "Power-loom weaving in a cotton mill, 1835.", "art": "Drawn by T. Allom, engraved by J. Tingle.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Powerloom_weaving_in_1835.jpg", "pos": "center"}, {"f": "images/wage-labor.jpg", "cap": "Mill workers in Lowell, Massachusetts.", "art": "Artist unknown.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:The_Library_of_Congress_-_Lowell_-_Portuguese_mill_girls_(LOC).jpg", "pos": "center"}, {"f": "images/sweatshop.jpg", "cap": "A sweatshop in a Ludlow Street tenement, New York, photographed by Jacob Riis.", "art": "By Jacob Riis.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Sweatshop_in_Ludlow_Street_Tenement,_New_York_cph.3a24271.jpg", "pos": "center"}, {"f": "images/child-labor.jpg", "cap": "Breaker boys in Hughestown, Pennsylvania, 1911, photographed by Lewis Hine.", "art": "By Lewis Hine.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Hughestown_PA_Breaker_Boys_1911.jpg", "pos": "center 30%"}, {"f": "images/urbanization.jpg", "cap": "Manchester from Kersal Moor, painted by William Wylde in 1857: a skyline of factory chimneys.", "art": "By William Wyld.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Manchester_from_Kersal_Moor_William_Wylde_(1857).jpg", "pos": "center"}, {"f": "images/slums.jpg", "cap": "Over London by Rail, Gustave Doré, 1872.", "art": "By Gustave Doré.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:YCBA_London_a_Pilgrimage_06_(cropped).jpg", "pos": "center"}, {"f": "images/tenements.jpg", "cap": "Bandits’ Roost, 59½ Mulberry Street, New York, photographed by Jacob Riis.", "art": "By Jacob Riis.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Bandits%27_Roost,_59_1-2_Mulberry_Street_by_Jacob_August_Riis,_1888.jpg", "pos": "center"}, {"f": "images/pollution.jpg", "cap": "Smoke over the mills of Pittsburgh’s Strip District.", "art": "By Abram M. Brown.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Mills_in_Strip_District,_Pittsburgh_(84.41.70).jpg", "pos": "center"}, {"f": "images/working-class.jpg", "cap": "Workers at the Lane Cotton Mill, New Orleans, 1913.", "art": "By Lewis Hine.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Lane_Cotton_Mill_Workers_New_Orleans_1913.jpg", "pos": "center"}, {"f": "images/the-immense-wedge.jpg", "cap": "Henry George, author of Progress and Poverty (1879).", "art": "By Isaiah West Taber.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Henry_George_I._W._Taber_Portrait_Trim.jpg", "pos": "center 22%"}, {"f": "images/labor-union.jpg", "cap": "Leaders of the Knights of Labor.", "art": "By Kurz & Allison.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Leaders_of_the_Knights_of_Labor_LCCN2012648823.jpg", "pos": "center 35%"}, {"f": "images/strike.jpg", "cap": "Strikers confront Pinkerton agents during the Homestead Strike, 1892.", "art": "Engraving by Charles Mentes, after a photograph by Darbis (Pittsburgh).", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Homestead_Strike_-_Mob_attacking_Pinkerton_men.jpg", "pos": "center"}, {"f": "images/collective-bargaining.jpg", "cap": "Samuel Gompers, founder of the American Federation of Labor.", "art": "Artist unknown.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Samuel_Gompers_cph.3a48544.jpg", "pos": "center 30%"}, {"f": "images/reform.jpg", "cap": "A National Child Labor Committee poster calling for child-labor laws.", "art": "By J.D. Thomas from Philadelphia, USA.", "lic": "CC BY-SA 2.0", "licUrl": "https://creativecommons.org/licenses/by-sa/2.0", "src": "https://commons.wikimedia.org/wiki/File:The_impact_of_child_labor_poster_from_USA_early_20th_century.jpg", "pos": "center top"}, {"f": "images/suffrage.jpg", "cap": "The Chartist meeting on Kennington Common, London, 1848: workers demanding the vote.", "art": "By William Edward Kilburn.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Chartist_meeting,_Kennington_Common.jpg", "pos": "center"}, {"f": "images/socialism.jpg", "cap": "Karl Marx, 1875.", "art": "By John Jabez Edwin Mayall.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png", "pos": "center 20%"}, {"f": "images/communism.jpg", "cap": "An 1848 edition of the Communist Manifesto.", "art": "Artist unknown.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Kommunistiska_manifestet-1848.png", "pos": "center 15%"}, {"f": "images/handicraft-displacement.jpg", "cap": "“A Tantee, or Indian weaver”: a hand-loom weaver in Bengal.", "art": "By Sir Charles D'Oyly, 7th Baronet.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:A_Tantee_or_Indian_weaver.jpg", "pos": "center"}, {"f": "images/worldwide-industrialization.jpg", "cap": "Tomioka Silk Mill in Japan, opened in 1872 as one of the country’s first modern factories.", "art": "Artist unknown.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Tomioka_Silk_Mill_East_Warehouse01.jpg", "pos": "center"}, {"f": "images/environmental-impact.jpg", "cap": "The Lucas gusher at Spindletop, Texas, 1901.", "art": "Artist unknown.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Lucas_gusher.jpg", "pos": "center 35%"}];
+const HERO={"f": "images/hero.jpg", "cap": "Coalbrookdale by Night, painted by Philip James de Loutherbourg in 1801.", "art": "By Philip James de Loutherbourg.", "lic": "Public domain", "licUrl": "", "src": "https://commons.wikimedia.org/wiki/File:Philipp_Jakob_Loutherbourg_d._J._-_Coalbrookdale_by_Night_-_WGA13730.jpg", "pos": "center"};
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,"0");
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function sh(a){for(let x=a.length-1;x>0;x--){const y=Math.floor(Math.random()*(x+1));[a[x],a[y]]=[a[y],a[x]]}return a}
 const KEY="ir-flashcards-known";
-let known;try{known=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){known=new Set()}
+let known;try{known=new Set(JSON.parse(localStorage.getItem(KEY)||"[]").filter(k=>k>=0&&k<C.length))}catch(e){known=new Set()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}}
+function setImg(el,k){const m=IMG[k];if(el.getAttribute("src")!==m.f)el.src=m.f;el.style.objectPosition=m.pos||"center";el.alt=m.cap}
 
 /* ---------- Flashcards ---------- */
 let sec=0,deck=[],i=0,flip=false,defFirst=false;
-function build(){deck=C.map((c,k)=>k).filter(k=>sec===0||C[k][0]===sec);i=0;flip=false;render(true)}
+function build(){deck=C.map((c,k)=>k).filter(k=>sec===0||C[k][0]===sec);i=0;flip=false;render(true);gallery()}
 function render(instant){
   const k=deck[i],c=C[k],card=$("card");
   if(instant){card.classList.add("instant");void card.offsetWidth}
   card.classList.toggle("flipped",flip);
   if(instant)requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove("instant")));
-  const n=pad(k+1);$("num").textContent=n;$("num2").textContent=n;
+  const n=pad(k+1);$("num").textContent=n;$("num2").textContent=n;$("fno").textContent=n+" / 30";
   $("sec").textContent=S[c[0]];
   $("blab").textContent=defFirst?"Term":"Definition";
+  $("fphoto").hidden=defFirst;
+  setImg($("fimg"),k);setImg($("bimg"),k);
   const f=$("fmain"),b=$("bmain");
   f.className=defFirst?"def":"term";f.textContent=defFirst?c[2]:c[1];
   b.className=defFirst?"term":"def";b.textContent=defFirst?c[1]:c[2];
+  $("bcap").textContent=IMG[k].cap;
   $("fcue").textContent=defFirst?"Tap to reveal the term":"Tap to reveal the definition";
-  $("bcue").textContent="Tap to flip back";
   $("badge").innerHTML=known.has(k)?'<span class="known-badge">Known</span>':"";
   $("pos").textContent="Card "+(i+1)+" of "+deck.length;
   const kn=deck.filter(x=>known.has(x)).length;
@@ -235,6 +316,20 @@ function render(instant){
   $("kbar").style.width=(deck.length?kn/deck.length*100:0)+"%";
   $("got").textContent=known.has(k)?"Known ✓":"Got it ✓";
   card.setAttribute("aria-label",(flip?"Showing back. ":"Showing front. ")+"Flip card");
+  const nx=deck[(i+1)%deck.length];if(nx!==undefined){const p=new Image();p.src=IMG[nx].f}
+  [...$("gallery").children].forEach(t=>{const tk=+t.dataset.k;t.classList.toggle("cur",tk===k);t.querySelector(".ck").hidden=!known.has(tk)});
+}
+function gallery(){
+  const g=$("gallery");g.innerHTML="";
+  const ks=C.map((c,k)=>k).filter(k=>sec===0||C[k][0]===sec);
+  $("gcount").textContent=ks.length+" terms · tap one to study it";
+  ks.forEach(k=>{
+    const t=document.createElement("button");t.className="tile";t.dataset.k=k;
+    t.innerHTML='<div class="im"><img loading="lazy" src="'+IMG[k].f+'" alt="'+esc(IMG[k].cap)+'" style="object-position:'+(IMG[k].pos||"center")+'"></div><div class="tt"><div class="tn">'+pad(k+1)+'</div><div class="tm">'+esc(C[k][1])+'</div></div><span class="ck" hidden>✓</span>';
+    t.onclick=()=>{const at=deck.indexOf(k);if(at>-1){i=at;flip=false;render(true);$("scene").scrollIntoView({block:"center"})}};
+    g.appendChild(t);
+  });
+  render(false);
 }
 function go(d){i=(i+d+deck.length)%deck.length;flip=false;render(true)}
 function toggle(){flip=!flip;render(false)}
@@ -245,13 +340,12 @@ $("got").onclick=()=>{known.add(deck[i]);save();go(1)};
 $("again").onclick=()=>{known.delete(deck[i]);save();go(1)};
 $("shuf").onclick=()=>{sh(deck);i=0;flip=false;render(true)};
 $("dir").onclick=()=>{defFirst=!defFirst;$("dir").classList.toggle("on",defFirst);flip=false;render(true)};
-$("reset").onclick=()=>{if(!known.size||confirm("Clear all cards you marked as known?")){known=new Set();save();build()}};
+$("reset").onclick=()=>{if(!known.size||confirm("Clear all cards you marked as known?")){known=new Set();save();render(true)}};
 S.forEach((name,n)=>{
-  const b=document.createElement("button");
+  const b=document.createElement("button");b.className="set"+(n===0?" on":"");
   const count=n===0?C.length:C.filter(c=>c[0]===n).length;
-  b.innerHTML=esc(name)+'<span class="ct">'+count+'</span>';
+  b.innerHTML='<img src="'+IMG[COVER[n]].f+'" alt="" style="object-position:'+(IMG[COVER[n]].pos||"center")+'"><span>'+esc(name)+'<small>'+count+' terms</small></span>';
   b.onclick=()=>{sec=n;[...$("chips").children].forEach((x,m)=>x.classList.toggle("on",m===n));build()};
-  if(n===0)b.className="on";
   $("chips").appendChild(b);
 });
 
@@ -264,7 +358,7 @@ function make(k,type){
 }
 function mode(m){testOn=m;$("study").hidden=m;T.hidden=!m;[...$("modes").children].forEach((b,n)=>b.classList.toggle("on",n===(m?1:0)));if(m)intro()}
 function intro(){
-  T.innerHTML='<div class="panel"><h2>Practice test</h2><p>'+N+' multiple-choice questions on terms picked at random from all 30. Some questions give you a term and ask for its definition; others give you a definition and ask for the term. Every question has one right answer, and the questions and choices are shuffled each time.</p><div class="facts"><span>'+N+' questions</span><span>4 choices each</span><span>Instant feedback</span></div><button class="btn primary" id="go">Start test →</button></div>';
+  T.innerHTML='<div class="panel media"><div class="intro-img"><img src="'+IMG[10].f+'" alt="'+esc(IMG[10].cap)+'"></div><div class="pin"><h2>Practice test</h2><p>'+N+' multiple-choice questions on terms picked at random from all 30. Some questions give you a term and its picture and ask for the definition; others give you a definition and ask for the term. Every question has one right answer, and the questions and choices are shuffled each time.</p><div class="facts"><span>'+N+' questions</span><span>4 choices each</span><span>Instant feedback</span></div><button class="btn primary" id="go">Start test →</button></div></div>';
   $("go").onclick=start;$("go").focus();
 }
 function start(){tq=sh(C.map((_,k)=>k)).slice(0,N).map(k=>make(k,Math.random()<.5?0:1));ti=0;ts=0;tw=[];show()}
@@ -272,33 +366,40 @@ function show(){
   answered=false;const r=tq[ti],c=C[r.k];
   const kicker=r.type===0?"Pick the correct definition":"Which term matches this definition?";
   const q=r.type===0?"What does “"+c[1]+"” mean?":c[2];
+  const pic=r.type===0?'<div class="qimg"><img src="'+IMG[r.k].f+'" alt="'+esc(IMG[r.k].cap)+'" style="object-position:'+(IMG[r.k].pos||"center")+'"></div>':"";
   T.innerHTML='<div class="meta"><span>Question '+(ti+1)+' of '+tq.length+'</span><span>Score '+ts+'</span></div>'+
     '<div class="bar"><span style="width:'+(ti/tq.length*100)+'%"></span></div>'+
-    '<div class="panel"><div class="qkicker">'+kicker+'</div><p class="qtext'+(r.type===1?" long":"")+'">'+esc(q)+'</p><div id="opts"></div><div id="fb"></div></div>';
+    '<div class="panel media">'+pic+'<div class="pin"><div class="qkicker">'+kicker+'</div><p class="qtext'+(r.type===1?" long":"")+'">'+esc(q)+'</p><div id="opts"></div><div id="fb"></div></div></div>';
   r.opts.forEach((o,n)=>{
     const b=document.createElement("button");b.className="opt";b.dataset.k=o;
     b.innerHTML='<span class="l">'+"ABCD"[n]+'</span><span>'+esc(r.type===0?C[o][2]:C[o][1])+'</span>';
     b.onclick=()=>pick(b,o);$("opts").appendChild(b);
   });
+  T.scrollIntoView({block:"start"});
 }
 function pick(b,o){
   if(answered)return;answered=true;
   const r=tq[ti],ok=o===r.k;
   [...$("opts").children].forEach(x=>{x.disabled=true;const xk=+x.dataset.k;if(xk===r.k)x.classList.add("ok");else if(x!==b)x.classList.add("dim")});
   if(ok)ts++;else{b.classList.add("bad");tw.push({k:r.k,type:r.type,y:o})}
-  const right=r.type===0?"“"+C[r.k][1]+"” is the definition marked in green.":"The answer is “"+C[r.k][1]+"”.";
+  const right=r.type===0?"The correct definition is marked in green.":"The answer is “"+C[r.k][1]+"”.";
   $("fb").innerHTML='<div class="fb"><p class="msg '+(ok?"g":"r")+'">'+(ok?"Correct!":"Not quite. "+esc(right))+'</p><button class="btn primary" id="nx">'+(ti+1<tq.length?"Next question →":"See my score →")+'</button></div>';
-  $("nx").onclick=()=>{ti++;ti<tq.length?show():done()};$("nx").focus();
+  $("nx").onclick=()=>{ti++;ti<tq.length?show():done()};$("nx").focus({preventScroll:true});
 }
 function done(){
   const p=Math.round(ts/tq.length*100);
   const verdict=p===100?"Perfect score!":p>=90?"Excellent work.":p>=75?"Solid — review the ones you missed.":p>=60?"Getting there. Go over the misses below.":"Keep studying — the flashcards will help.";
   T.innerHTML='<div class="panel"><div class="score-ring"><div class="ring" style="--p:'+p+'"><b>'+p+'%</b></div><div><h2>'+ts+' / '+tq.length+' correct</h2><p style="margin:0">'+verdict+'</p></div></div>'+
-    (tw.length?'<div class="qkicker">Terms you missed</div>'+tw.map(w=>'<div class="miss"><div class="t">'+esc(C[w.k][1])+'</div><div class="d">'+esc(C[w.k][2])+'</div><div class="y">You picked: '+esc(w.type===0?C[w.y][2]:C[w.y][1])+'</div></div>').join(""):"")+
+    (tw.length?'<div class="qkicker">Terms you missed</div>'+tw.map(w=>'<div class="miss"><img src="'+IMG[w.k].f+'" alt="" style="object-position:'+(IMG[w.k].pos||"center")+'"><div><div class="t">'+esc(C[w.k][1])+'</div><div class="d">'+esc(C[w.k][2])+'</div><div class="y">You picked: '+esc(w.type===0?C[w.y][2]:C[w.y][1])+'</div></div></div>').join(""):"")+
     '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn primary" id="retry">Take a new test</button><button class="btn" id="tocards">Back to flashcards</button></div></div>';
   $("retry").onclick=start;$("tocards").onclick=()=>mode(false);
+  T.scrollIntoView({block:"start"});
 }
 $("modes").children[0].onclick=()=>mode(false);$("modes").children[1].onclick=()=>mode(true);
+
+/* ---------- Credits ---------- */
+$("credits").innerHTML='<li><b>Banner</b>: '+esc(HERO.cap)+' '+esc(HERO.art)+'. '+(HERO.licUrl?'<a href="'+esc(HERO.licUrl)+'" target="_blank" rel="noopener">'+esc(HERO.lic)+'</a>':esc(HERO.lic))+'. <a href="'+esc(HERO.src)+'" target="_blank" rel="noopener">Source</a></li>'+
+  C.map((c,k)=>{const m=IMG[k];return '<li><b>'+esc(c[1])+'</b>: '+esc(m.cap)+' '+esc(m.art)+'. '+(m.licUrl?'<a href="'+esc(m.licUrl)+'" target="_blank" rel="noopener">'+esc(m.lic)+'</a>':esc(m.lic))+'. <a href="'+esc(m.src)+'" target="_blank" rel="noopener">Source</a></li>'}).join("");
 
 /* ---------- Keyboard ---------- */
 document.addEventListener("keydown",e=>{

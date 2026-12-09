@@ -5,6 +5,13 @@ A study site for the World History unit on the Industrial Revolution. It has the
 - **Flashcards:** 30 terms in 3 sets: Industry & innovation, Work & city life, and Labor & reform. The cards have a 3D flip, a "Show definition first" toggle, shuffle, and "Got it" tracking. Known cards are **saved between visits** (localStorage key `ir-flashcards-known`).
 - **Test mode:** 20 questions on 20 different terms picked at random. Each question is randomly either term → definition or definition → term. It has 4 choices with exactly 1 correct answer: the term itself, 2 decoys from the same set and 1 from another set. Keys 1–4 or A–D answer. A results screen lists the missed terms.
 
+## Images (added 2026-12-08)
+- `images/` has 31 JPEGs: one per term plus `hero.jpg` (Coalbrookdale by Night, de Loutherbourg). All come from Wikimedia Commons, resized to 1000px (the hero to 1600px). The folder is about 7 MB.
+- 29 images are public domain. Two are Creative Commons and need their credit kept: Productivity (spinning jenny, Markus Schweiß, CC BY-SA 3.0) and Reform (NCLC poster, J.D. Thomas, CC BY-SA 2.0).
+- `IMG[k]` in the script is parallel to `C[k]`: `{f, cap, art, lic, licUrl, src, pos}`, where `pos` is the object-position for cropping portraits. `HERO` is the banner image.
+- Images appear in the hero banner, the set selector covers (`COVER` indexes), the card fronts (a 16:9 photo) and backs (a photo strip and caption), the "All terms" gallery grid, term → definition test questions, and the missed-terms list. The "Image credits" list at the bottom of the page is generated from `IMG`.
+- Definition → term test questions show **no** image, because the picture would give the answer away. With "Show definition first" on, the front photo is hidden for the same reason.
+
 ## Code
 - Everything is in one file, `index.html` (HTML, CSS and JS; no build step). Google Fonts loads Spectral, Source Serif 4 and IBM Plex Mono, falling back to Georgia.
 - `C` holds `[setIndex, term, definition]`. The definitions were copied exactly from the user's screenshots of the term lists.
