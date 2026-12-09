@@ -21,4 +21,4 @@ A study site for the World History unit on the Industrial Revolution. It has the
 
 ## Status (2026-12-08)
 - Built and checked locally: the script parses, and 2,000 simulated tests produced no malformed questions. Screenshots were checked in light and dark mode at desktop and phone width.
-- Git is set up locally. It is **not on GitHub yet**; it would deploy the same way as Bio Website (a public repo under ShorebreakOS, then GitHub Pages from `main` at `/`).
+- **Live:** https://shorebreakos.github.io/history-flashcards/ (repo https://github.com/ShorebreakOS/history-flashcards, public; GitHub Pages from `main` at `/`). To update: edit, commit, `git push`; the site refreshes in about a minute.
