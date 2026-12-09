@@ -352,9 +352,16 @@ S.forEach((name,n)=>{
 /* ---------- Test mode ---------- */
 const T=$("test"),N=20;let tq=[],ti=0,ts=0,tw=[],answered=false,testOn=false;
 function make(k,type){
-  const same=sh(C.map((_,j)=>j).filter(j=>j!==k&&C[j][0]===C[k][0]));
-  const other=sh(C.map((_,j)=>j).filter(j=>j!==k&&C[j][0]!==C[k][0]));
-  return{k,type,opts:sh([k,same[0],same[1],other[0]])};
+  /* Decoys are chosen by length so the right answer can't be spotted by being the longest (or shortest):
+     pick at random how many decoys will be longer than the answer (0-3), then take decoys close in length on each side. */
+  const len=j=>(type===0?C[j][2]:C[j][1]).length,L=len(k);
+  const rest=C.map((_,j)=>j).filter(j=>j!==k);
+  const near=(a,b)=>Math.abs(len(a)-L)-Math.abs(len(b)-L)||Math.random()-.5;
+  const up=rest.filter(j=>len(j)>L).sort(near),dn=rest.filter(j=>len(j)<=L).sort(near);
+  let r=Math.min(Math.floor(Math.random()*4),up.length),s=3-r;
+  if(s>dn.length){s=dn.length;r=3-s}
+  const pick=sh(up.slice(0,r+2)).slice(0,r).concat(sh(dn.slice(0,s+2)).slice(0,s));
+  return{k,type,opts:sh([k].concat(pick))};
 }
 function mode(m){testOn=m;$("study").hidden=m;T.hidden=!m;[...$("modes").children].forEach((b,n)=>b.classList.toggle("on",n===(m?1:0)));if(m)intro()}
 function intro(){
