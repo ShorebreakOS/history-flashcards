@@ -3,7 +3,7 @@
 A study site for the World History unit on the Industrial Revolution. It has the same structure as `~/Desktop/Bio Website` with a redesigned look.
 
 - **Flashcards:** 30 terms in 3 sets: Industry & innovation, Work & city life, and Labor & reform. The cards have a 3D flip, a "Show definition first" toggle, shuffle, and "Got it" tracking. Known cards are **saved between visits** (localStorage key `ir-flashcards-known`).
-- **Test mode:** 20 questions on 20 different terms picked at random. Each question is randomly either term → definition or definition → term. It has 4 choices with exactly 1 correct answer: the term itself, 2 decoys from the same set and 1 from another set. Keys 1–4 or A–D answer. A results screen lists the missed terms.
+- **Test mode:** 20 questions on 20 different terms picked at random. Each question is randomly either term → definition or definition → term. It has 4 choices with exactly 1 correct answer. Decoys are picked **by length** (`make()` randomly decides how many decoys are longer than the answer, then takes near-length terms on each side), so the right answer is the longest choice only about 25% of the time. Keys 1–4 or A–D answer. A results screen lists the missed terms.
 
 ## Images (added 2026-12-08)
 - `images/` has 31 JPEGs: one per term plus `hero.jpg` (Coalbrookdale by Night, de Loutherbourg). All come from Wikimedia Commons, resized to 1000px (the hero to 1600px). The folder is about 7 MB.
