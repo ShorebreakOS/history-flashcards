@@ -18,6 +18,10 @@ A study site for the World History unit on the Industrial Revolution. It has the
 - With prefers-reduced-motion the video, embers and animations are off, and the Coalbrookdale painting (`images/hero.jpg`) shows instead. There is a Pause film button.
 - The films are credited at the top of "Image credits".
 
+## Flashcard + test upgrades (added 2026-12-10)
+- Cards: a stacked deck behind the card, 3D tilt and glare following the mouse, drag or swipe right = Got it / left = Review again (GOT IT / REVIEW labels fade in while dragging), a KNOWN stamp, fly-out and slide-in animations, a slow zoom on the photo, and confetti + toast when every card in a set is known. Key R = review again.
+- Test: choose 10/20/30 questions (20 default). Three question types: term→definition, definition→term, and **picture→term**. Picture questions only use terms in `PICQ` (images that clearly show one term), and `LOOKALIKE` groups keep confusable terms out of their decoys. The test also has progress dots, a 🔥 streak, a timer, and an explanation card after every answer (picture, term, definition, caption); Enter or → moves on. The results screen shows a letter grade, an animated ring, time and best streak, a by-set breakdown, the missed terms, "Retry the N I missed", and a best score saved in localStorage (`ir-test-best`); scores ≥ 90% get confetti.
+
 ## Code
 - Everything is in one file, `index.html` (HTML, CSS and JS; no build step). Google Fonts loads Spectral, Source Serif 4 and IBM Plex Mono, falling back to Georgia.
 - `C` holds `[setIndex, term, definition]`. The definitions were copied exactly from the user's screenshots of the term lists.
