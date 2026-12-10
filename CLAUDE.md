@@ -12,6 +12,12 @@ A study site for the World History unit on the Industrial Revolution. It has the
 - Images appear in the hero banner, the set selector covers (`COVER` indexes), the card fronts (a 16:9 photo) and backs (a photo strip and caption), the "All terms" gallery grid, term → definition test questions, and the missed-terms list. The "Image credits" list at the bottom of the page is generated from `IMG`.
 - Definition → term test questions show **no** image, because the picture would give the answer away. With "Show definition first" on, the front photo is hidden for the same reason.
 
+## Cinematic hero (added 2026-12-10)
+- The full-screen hero plays `media/reel.mp4`, a 25 s silent loop (2.7 MB, H.264, 1280x720) cut with ffmpeg from three public-domain Commons films: *Le Secret de l'acier* (1912 steelworks), *Empire State Express* (1896) and *Ford assembly line* (c. 1930). `media/poster.jpg` is its first frame. CSS grades it to sepia plus an amber `.tint` layer, and adds film grain, flicker, scratches, spinning gears and rising embers on a canvas.
+- Under the hero is a scrolling film strip of all 30 images; clicking a frame opens that card. A sticky toolbar (brand + mode switch) appears after the strip scrolls away. Gallery tiles fade in on scroll and change from sepia to colour on hover.
+- With prefers-reduced-motion the video, embers and animations are off, and the Coalbrookdale painting (`images/hero.jpg`) shows instead. There is a Pause film button.
+- The films are credited at the top of "Image credits".
+
 ## Code
 - Everything is in one file, `index.html` (HTML, CSS and JS; no build step). Google Fonts loads Spectral, Source Serif 4 and IBM Plex Mono, falling back to Georgia.
 - `C` holds `[setIndex, term, definition]`. The definitions were copied exactly from the user's screenshots of the term lists.
