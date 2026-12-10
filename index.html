@@ -262,7 +262,6 @@ kbd{font:inherit;border:1px solid var(--line);border-bottom-width:2px;border-rad
 .dots i.cur{background:var(--acc);animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.4}}
 .qpanel{animation:enter .4s cubic-bezier(.2,.8,.2,1)}
-.qimg.big{aspect-ratio:16/9}
 .qimg img{animation:kb 22s ease-in-out infinite alternate}
 .opt{transition:border-color .15s,background .15s,transform .12s}
 .opt:hover:not(:disabled){transform:translateX(3px)}
@@ -572,17 +571,11 @@ S.forEach((name,n)=>{
 /* ---------- Test mode ---------- */
 const T=$("test"),BEST="ir-test-best";
 let N=20,tq=[],ti=0,ts=0,tw=[],res=[],answered=false,testOn=false,streak=0,topStreak=0,t0=0,clock=null;
-/* Picture questions ("which term does this picture show?") only use images that clearly point to one term,
-   and never offer a decoy from the same family of look-alike terms. */
-const PICQ=[2,3,5,6,9,12,13,17,21,28,29];
-const LOOKALIKE=[[0,1,2,4,6,10],[4,6,1,10],[5,7],[9,14,17,28,10],[10,11,12,13,18,15,16],[12,15,16,14,18],[13,23,18,11,12],[14,15,17,29],[17,29,14],[20,21,22,24,23],[25,26,19],[3,27,0,10],[28,9,4,10]];
-function banned(k){const b=new Set([k]);LOOKALIKE.forEach(g=>{if(g.includes(k))g.forEach(x=>b.add(x))});return b}
 function make(k,type){
   /* Decoys are chosen by length so the right answer can't be spotted by being the longest (or shortest):
      pick at random how many decoys will be longer than the answer (0-3), then take decoys close in length on each side. */
   const len=j=>(type===0?C[j][2]:C[j][1]).length,L=len(k);
-  const ban=type===2?banned(k):new Set([k]);
-  const rest=C.map((_,j)=>j).filter(j=>!ban.has(j));
+  const rest=C.map((_,j)=>j).filter(j=>j!==k);
   const near=(a,b)=>Math.abs(len(a)-L)-Math.abs(len(b)-L)||Math.random()-.5;
   const up=rest.filter(j=>len(j)>L).sort(near),dn=rest.filter(j=>len(j)<=L).sort(near);
   let r=Math.min(Math.floor(Math.random()*4),up.length),s=3-r;
@@ -590,7 +583,7 @@ function make(k,type){
   const pick=sh(up.slice(0,r+2)).slice(0,r).concat(sh(dn.slice(0,s+2)).slice(0,s));
   return{k,type,opts:sh([k].concat(pick))};
 }
-function pickType(k){const t=PICQ.includes(k)?[0,1,2,2]:[0,1];return t[Math.floor(Math.random()*t.length)]}
+function pickType(){return Math.random()<.5?0:1}
 function best(){try{return JSON.parse(localStorage.getItem(BEST)||"null")}catch(e){return null}}
 function fmt(ms){const s=Math.round(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function stopClock(){clearInterval(clock);clock=null}
@@ -598,7 +591,7 @@ function mode(m){testOn=m;$("study").hidden=m;T.hidden=!m;[...$("modes").childre
 function intro(){
   stopClock();const b=best();
   T.innerHTML='<div class="panel media"><div class="intro-img"><img src="'+IMG[10].f+'" alt="'+esc(IMG[10].cap)+'"><div class="intro-badge">Practice test</div></div><div class="pin"><h2>How well do you know the Industrial Revolution?</h2>'+
-    '<p>Three kinds of questions, mixed at random: pick the definition for a term, pick the term for a definition, or name the term a historical picture shows. Every question has exactly one right answer, and you see the explanation right after you answer.</p>'+
+    '<p>Two kinds of questions, mixed at random: pick the definition for a term, or pick the term for a definition. Every question has exactly one right answer, and you see the explanation right after you answer.</p>'+
     '<div class="qkicker">Number of questions</div><div class="lens" id="lens">'+[10,20,30].map(n=>'<button data-n="'+n+'" class="'+(n===N?"on":"")+'">'+n+(n===30?" · all":"")+'</button>').join("")+'</div>'+
     (b?'<div class="bestline">🏆 Your best: <b>'+b.p+'%</b> ('+b.s+' / '+b.n+')'+(b.t?' in '+fmt(b.t):"")+'</div>':"")+
     '<button class="btn primary big" id="go">Start test →</button></div></div>';
@@ -613,12 +606,12 @@ function start(list){
 }
 function show(){
   answered=false;const r=tq[ti],c=C[r.k];
-  const kicker=["Pick the correct definition","Which term matches this definition?","Which term does this picture show?"][r.type];
-  const q=r.type===0?"What does “"+c[1]+"” mean?":r.type===1?c[2]:"";
-  const pic=r.type!==1?'<div class="qimg'+(r.type===2?" big":"")+'"><img src="'+IMG[r.k].f+'" alt="'+(r.type===2?"Historical image":esc(IMG[r.k].cap))+'" style="object-position:'+(IMG[r.k].pos||"center")+'"></div>':"";
+  const kicker=["Pick the correct definition","Which term matches this definition?"][r.type];
+  const q=r.type===0?"What does “"+c[1]+"” mean?":c[2];
+  const pic=r.type===0?'<div class="qimg"><img src="'+IMG[r.k].f+'" alt="'+esc(IMG[r.k].cap)+'" style="object-position:'+(IMG[r.k].pos||"center")+'"></div>':"";
   T.innerHTML='<div class="meta"><span>Question '+(ti+1)+' of '+tq.length+'</span><span class="tm"><span class="streak" id="streak">'+(streak>=2?"🔥 "+streak+" in a row":"")+'</span><span id="tclock">⏱ '+fmt(Date.now()-t0)+'</span><span>Score '+ts+'</span></span></div>'+
     '<div class="dots">'+tq.map((_,n)=>'<i class="'+(n<res.length?(res[n]?"ok":"bad"):n===ti?"cur":"")+'"></i>').join("")+'</div>'+
-    '<div class="panel media qpanel">'+pic+'<div class="pin"><div class="qkicker">'+kicker+'</div>'+(q?'<p class="qtext'+(r.type===1?" long":"")+'">'+esc(q)+'</p>':'<div style="height:6px"></div>')+'<div id="opts"></div><div id="fb" aria-live="polite"></div></div></div>';
+    '<div class="panel media qpanel">'+pic+'<div class="pin"><div class="qkicker">'+kicker+'</div>'+'<p class="qtext'+(r.type===1?" long":"")+'">'+esc(q)+'</p>'+'<div id="opts"></div><div id="fb" aria-live="polite"></div></div></div>';
   r.opts.forEach((o,n)=>{
     const b=document.createElement("button");b.className="opt";b.dataset.k=o;
     b.innerHTML='<span class="l">'+"ABCD"[n]+'</span><span>'+esc(r.type===0?C[o][2]:C[o][1])+'</span>';
