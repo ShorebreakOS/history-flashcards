@@ -614,11 +614,11 @@ function start(list){
 function show(){
   answered=false;const r=tq[ti],c=C[r.k];
   const kicker=["Pick the correct definition","Which term matches this definition?","Which term does this picture show?"][r.type];
-  const q=r.type===0?"What does “"+c[1]+"” mean?":r.type===1?c[2]:"Look closely at the image.";
+  const q=r.type===0?"What does “"+c[1]+"” mean?":r.type===1?c[2]:"";
   const pic=r.type!==1?'<div class="qimg'+(r.type===2?" big":"")+'"><img src="'+IMG[r.k].f+'" alt="'+(r.type===2?"Historical image":esc(IMG[r.k].cap))+'" style="object-position:'+(IMG[r.k].pos||"center")+'"></div>':"";
   T.innerHTML='<div class="meta"><span>Question '+(ti+1)+' of '+tq.length+'</span><span class="tm"><span class="streak" id="streak">'+(streak>=2?"🔥 "+streak+" in a row":"")+'</span><span id="tclock">⏱ '+fmt(Date.now()-t0)+'</span><span>Score '+ts+'</span></span></div>'+
     '<div class="dots">'+tq.map((_,n)=>'<i class="'+(n<res.length?(res[n]?"ok":"bad"):n===ti?"cur":"")+'"></i>').join("")+'</div>'+
-    '<div class="panel media qpanel">'+pic+'<div class="pin"><div class="qkicker">'+kicker+'</div><p class="qtext'+(r.type===1?" long":"")+'">'+esc(q)+'</p><div id="opts"></div><div id="fb" aria-live="polite"></div></div></div>';
+    '<div class="panel media qpanel">'+pic+'<div class="pin"><div class="qkicker">'+kicker+'</div>'+(q?'<p class="qtext'+(r.type===1?" long":"")+'">'+esc(q)+'</p>':'<div style="height:6px"></div>')+'<div id="opts"></div><div id="fb" aria-live="polite"></div></div></div>';
   r.opts.forEach((o,n)=>{
     const b=document.createElement("button");b.className="opt";b.dataset.k=o;
     b.innerHTML='<span class="l">'+"ABCD"[n]+'</span><span>'+esc(r.type===0?C[o][2]:C[o][1])+'</span>';
